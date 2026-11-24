@@ -1,0 +1,64 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Geist; src: url(Geist-Regular.woff2); font-weight: 400; }
+@font-face { font-family: Geist; src: url(Geist-Medium.woff2); font-weight: 500; }
+@font-face { font-family: Geist; src: url(Geist-Bold.woff2); font-weight: 700; }
+@font-face { font-family: Mono; src: url(GeistMono-Regular.woff2); }
+@font-face { font-family: Serif; src: url(InstrumentSerif-Regular.ttf); }
+@font-face { font-family: Serif; src: url(InstrumentSerif-Italic.ttf); font-style: italic; }
+* { margin: 0; box-sizing: border-box; }
+body { background: #fff; font-family: Geist; color: #000; }
+.art { position: relative; width: 794px; overflow: hidden; background: #fff; margin-bottom: 20px; }
+svg.i { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Header: black tab with the logo, a black bar with phone and web */
+#head { height: 128px; }
+.tab { position: absolute; left: 0; top: 0; width: 430px; height: 122px; background: #000; border-bottom-right-radius: 61px; }
+.tab img { position: absolute; left: 76px; top: 32px; height: 40px; }
+.tab .tag { position: absolute; left: 77px; top: 82px; font: italic 13px Serif; color: #9a9a9a; letter-spacing: .01em; }
+.bar { position: absolute; left: 446px; right: 0; top: 30px; height: 34px; background: #000; border-radius: 17px 0 0 17px; color: #fff; display: flex; align-items: center; gap: 22px; padding-left: 24px; font: 9.5px Mono; letter-spacing: .06em; }
+.bar span { display: inline-flex; align-items: center; gap: 7px; }
+.sub { position: absolute; left: 446px; right: 76px; top: 78px; border-top: 1px solid #000; padding-top: 8px; display: flex; justify-content: space-between; font: 700 7.5px Geist; letter-spacing: .22em; text-transform: uppercase; color: #000; }
+.sub em { font: italic 11px Serif; letter-spacing: 0; text-transform: none; color: #6b6b6b; margin-top: -3px; }
+
+/* Footer: contacts, then the striped band */
+#foot { height: 122px; }
+.contacts { position: absolute; left: 76px; right: 76px; top: 8px; display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 18px; border-top: 1px solid #e3e3e3; padding-top: 16px; }
+.c { display: flex; gap: 10px; align-items: flex-start; }
+.dot { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #000; color: #fff; display: grid; place-items: center; }
+.c b { display: block; font: 700 6.5px Geist; letter-spacing: .22em; text-transform: uppercase; color: #8a8a8a; margin-bottom: 3px; }
+.c p { font: 500 9.5px/1.45 Geist; }
+.stripes { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; }
+.line { position: absolute; left: 0; bottom: 0; width: 236px; height: 8px; background: #000; }
+.seg { position: absolute; bottom: 0; height: 30px; transform: skewX(-32deg); transform-origin: bottom left; }
+.s1 { left: 250px; width: 26px; background: #d6d6d6; }
+.s2 { left: 284px; width: 26px; background: #9b9b9b; }
+.s3 { left: 318px; width: 26px; background: #4d4d4d; }
+.s4 { left: 352px; width: 520px; background: #000; }
+.slogan { position: absolute; right: 76px; bottom: 0; height: 30px; display: flex; align-items: center; gap: 10px; color: #fff; font: 700 6.5px Geist; letter-spacing: .24em; text-transform: uppercase; }
+.slogan i { font: italic 11px Serif; letter-spacing: 0; text-transform: none; color: #bdbdbd; }
+</style></head>
+<body>
+<div class="art" id="head">
+  <div class="tab"><img src="baiden-creatives-logo-white.png" alt=""><div class="tag">Built from imagination. Made for impact.</div></div>
+  <div class="bar">
+    <span><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+233 55 836 2423</span>
+    <span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>baidencreatives.org</span>
+  </div>
+  <div class="sub"><span>Creative &amp; technology company</span><em>Accra, Ghana</em></div>
+</div>
+
+<div class="art" id="foot">
+  <div class="contacts">
+    <div class="c"><div class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><div><b>Phone</b><p>+233 55 836 2423<br>Also on WhatsApp</p></div></div>
+    <div class="c"><div class="dot"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div><b>Email &amp; web</b><p>edstudios77@gmail.com<br>www.baidencreatives.org</p></div></div>
+    <div class="c"><div class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div><div><b>Studio</b><p>Accra, Ghana<br>@baidencreatives</p></div></div>
+  </div>
+  <div class="stripes">
+    <div class="line"></div>
+    <div class="seg s1"></div><div class="seg s2"></div><div class="seg s3"></div><div class="seg s4"></div>
+    <div class="slogan"><span>Baiden Creatives</span><i>Blueprint · SiteMart · BAID X · PropertIQ · Skin Lab</i></div>
+  </div>
+</div>
+</body></html>
