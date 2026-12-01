@@ -16,7 +16,8 @@ export default async function PortfolioImage() {
     readFile(join(process.cwd(), "public/assets/baiden-creatives-logo-white.png")),
   ]);
   const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
-  const own = projects.filter((p) => p.inHouse).length;
+  const client = projects.filter((p) => !p.inHouse);
+  const live = client.filter((p) => p.externalUrl).length;
 
   return new ImageResponse(
     (
@@ -39,11 +40,11 @@ export default async function PortfolioImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <span style={{ fontSize: 150, lineHeight: 0.9, letterSpacing: -3 }}>My Portfolio</span>
-          <span style={{ fontSize: 46, fontStyle: "italic", color: "#bbbbbb", marginTop: 18 }}>Everything we&apos;ve built.</span>
+          <span style={{ fontSize: 46, fontStyle: "italic", color: "#bbbbbb", marginTop: 18 }}>Websites, stores, brands and interfaces.</span>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px solid #333333", paddingTop: 22, fontSize: 28, color: "#888888" }}>
           <span>
-            {projects.length} projects · {own} products of our own
+            {client.length} projects · {live} live sites · Accra, Ghana
           </span>
           <span>baidencreatives.org</span>
         </div>
