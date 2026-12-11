@@ -27,7 +27,7 @@ After the first `npm install`, commit the generated `package-lock.json`.
 
 ## Environment variables
 
-Set these in `.env.local` for local work, and in Vercel → Project → Settings → Environment Variables for Production (and Preview if wanted).
+Set these in `.env.local` for local work, and in Cloudflare (see Deploy below). `NEXT_PUBLIC_*` values are baked in at build time, so they go under the Worker's **Build** variables; the form's values are read at runtime, so they go under **Variables and Secrets**.
 
 | Variable | Required | Secret | Purpose |
 |---|---|---|---|
@@ -40,7 +40,7 @@ Set these in `.env.local` for local work, and in Vercel → Project → Settings
 
 1. Create a Resend account and add `baidencreatives.org` under Domains. Add the DNS records it shows at your domain registrar and wait until it is verified.
 2. Create an API key with "Sending access" only.
-3. Add the three variables above in Vercel and redeploy.
+3. Add the three variables above in Cloudflare (Worker → Settings → Variables and Secrets; `RESEND_API_KEY` as a Secret) and redeploy.
 4. Send a test inquiry from `/contact` and confirm it arrives. Replies go straight to the sender, because `reply_to` is set to their email.
 
 Until all three variables are set, the API answers `503` and the form tells the visitor it isn't accepting messages. It keeps their input and offers one-click email and WhatsApp versions of the same message. It never reports success unless the email provider accepted the message.
@@ -54,14 +54,20 @@ Until all three variables are set, the API answers `503` and the form tells the 
 
 ## Deploy
 
-The repository is connected to Vercel and deploys `main` to production. `vercel.json` pins the framework to Next.js, which replaces the old static-site setup.
+The site runs on **Cloudflare Workers**, built with the [OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare). The Worker is `baiden-creative` (`wrangler.jsonc`), connected to this repository through Workers Builds, and deploys `main` to production.
 
-1. Push a branch and open the Vercel preview deployment. Check every route listed below.
-2. Add the environment variables (see above).
-3. Merge to `main`. Vercel builds and deploys production.
-4. After deploying, check that `/sitemap.xml` and `/robots.txt` are served, then submit the sitemap in Google Search Console.
+Cloudflare dashboard → Workers & Pages → `baiden-creative` → Settings:
 
-Preview deployments are kept out of search: `robots.txt` disallows everything unless `VERCEL_ENV` is `production`.
+- **Build → Build configuration.** Build command `npm run build` (runs `opennextjs-cloudflare build`, which runs `next build`). Deploy command `npx wrangler deploy`. Non-production branch deploy command `npx wrangler versions upload`. Root directory `/`. Production branch `main`.
+- **Build → Variables and secrets.** `NEXT_PUBLIC_SITE_URL=https://www.baidencreatives.org`, plus `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` if used. `NODE_VERSION=22` if the build image is older.
+- **Variables and Secrets** (runtime). `RESEND_API_KEY` (Secret), `INQUIRY_TO_EMAIL`, `INQUIRY_FROM_EMAIL`.
+- **Domains & Routes.** Add `www.baidencreatives.org` and `baidencreatives.org` as Custom Domains.
+
+Locally: `npm run preview` builds and serves the Worker in the Workers runtime; `npm run deploy` builds and deploys from your machine (after `npx wrangler login`). `npm run build:next` is a plain Next.js build.
+
+After deploying, check that `/sitemap.xml` and `/robots.txt` are served, then submit the sitemap in Google Search Console.
+
+Preview URLs on `*.workers.dev` send an `X-Robots-Tag: noindex` header, and the production `workers.dev` address redirects to `https://www.baidencreatives.org`.
 
 ## Routes
 

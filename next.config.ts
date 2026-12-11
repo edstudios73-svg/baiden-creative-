@@ -24,6 +24,12 @@ const nextConfig: NextConfig = {
         has: [{ type: "host", value: ".*\\.vercel\\.app" }],
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
+      // The same for any *.workers.dev address on Cloudflare (previews included).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: ".*\\.workers\\.dev" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         source: "/assets/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
@@ -37,6 +43,14 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         has: [{ type: "host", value: "baiden-creatives(-mcdan|-git-main-mcdan)?\\.vercel\\.app" }],
+        destination: "https://www.baidencreatives.org/:path*",
+        permanent: true,
+      },
+      // The production workers.dev address sends visitors and search engines to the real domain.
+      // Preview URLs (<version>-baiden-creative.<account>.workers.dev) are left alone.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "baiden-creative\\.[a-z0-9-]+\\.workers\\.dev" }],
         destination: "https://www.baidencreatives.org/:path*",
         permanent: true,
       },

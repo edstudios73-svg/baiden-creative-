@@ -8,6 +8,8 @@ import { projects } from "@/content/projects";
 export const alt = `My Portfolio · ${site.name}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+// Built once at deploy time: the files read here are not available to the Cloudflare Worker at runtime.
+export const dynamic = "force-static";
 
 export default async function PortfolioImage() {
   const [serif, serifItalic, logo] = await Promise.all([
