@@ -1,23 +1,16 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/config/site";
+import { ogLogoSrc as logoSrc, ogSerif as serif, ogSerifItalic as serifItalic } from "@/lib/og-assets";
 import { projects } from "@/content/projects";
 
 // The link preview for the private portfolio page.
 export const alt = `My Portfolio · ${site.name}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-// Built once at deploy time: the files read here are not available to the Cloudflare Worker at runtime.
+// Fonts and logo are embedded (src/lib/og-assets.ts): the Cloudflare Worker has no filesystem.
 export const dynamic = "force-static";
 
 export default async function PortfolioImage() {
-  const [serif, serifItalic, logo] = await Promise.all([
-    readFile(join(process.cwd(), "src/fonts/InstrumentSerif-Regular.ttf")),
-    readFile(join(process.cwd(), "src/fonts/InstrumentSerif-Italic.ttf")),
-    readFile(join(process.cwd(), "public/assets/baiden-creatives-logo-white.png")),
-  ]);
-  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
   const client = projects.filter((p) => !p.inHouse);
   const live = client.filter((p) => p.externalUrl).length;
 
