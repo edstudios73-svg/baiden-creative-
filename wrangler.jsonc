@@ -20,6 +20,9 @@
   "images": {
     "binding": "IMAGES"
   },
+  // Keep variables added in the Cloudflare dashboard (e.g. INQUIRY_TO_EMAIL, INQUIRY_FROM_EMAIL).
+  // Without this, every deploy deletes plain-text variables that are not listed here.
+  "keep_vars": true,
   "observability": {
     "enabled": true
   }
